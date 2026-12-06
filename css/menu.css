@@ -1,0 +1,457 @@
+/* =========================================================================
+   Menú del móvil (hasta 760 px): botón de batutas y panel oscuro
+   que entra y sale en diagonal.
+
+   El panel se anima solo con transform (desplazar + inclinar). El navegador
+   lo mueve en su propia capa, sin redibujar la página, y por eso no hay
+   fogonazos. La lámina oscura (.mwipe) baja inclinada y su contenido
+   (.minner) hace exactamente el movimiento contrario, así que los textos
+   quedan quietos y solo «se destapan».
+   ========================================================================= */
+
+:root {
+  --m-fondo: #121214;
+  --m-crema: #fbf8f3;
+  --m-oro: #c9a86a;
+  --m-curva: cubic-bezier(0.7, 0, 0.2, 1);
+  --m-abrir: 0.42s;
+  --m-cerrar: 0.38s;
+  --m-alto: 100vh;
+  --m-inclina: 24deg;
+  --m-extra: 50vw; /* lo que sobresale la lámina para cubrir la pantalla aun estando inclinada */
+  --m-fuera: calc(-1 * (var(--m-alto) + var(--m-extra)));
+}
+@supports (height: 100dvh) {
+  :root {
+    --m-alto: 100dvh;
+  }
+}
+
+/* la barra de desplazamiento guarda siempre su sitio: al bloquear el scroll nada se mueve */
+html {
+  scrollbar-gutter: stable;
+}
+body.menu-open,
+html.mfrom body {
+  overflow: hidden;
+}
+body.menu-open .top {
+  opacity: 0 !important;
+  pointer-events: none;
+}
+
+/* ---------- botón ---------- */
+/* Va fuera de la cabecera, fijo y por encima del panel. En la cabecera queda un hueco (.mhueco) con su tamaño.
+   Es blanco con mezcla «diferencia»: se ve oscuro sobre crema y claro sobre oscuro en cada instante. */
+.mhueco {
+  display: none;
+  width: 44px;
+  height: 44px;
+  flex: none;
+}
+.mbtn {
+  display: none;
+  position: fixed;
+  z-index: 22;
+  top: 22px;
+  right: max(5vw, 20px);
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: flex-end;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  mix-blend-mode: difference;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: top 0.5s;
+}
+body:has(#hdr.solid) .mbtn {
+  top: 14px;
+}
+.mbtn:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+.mbtn .ic {
+  position: relative;
+  width: 30px;
+  height: 14px;
+  flex: none;
+}
+.mbtn .ic i {
+  position: absolute;
+  right: 0;
+  height: 1.5px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: top 0.3s var(--m-curva), width 0.3s var(--m-curva), transform 0.32s var(--m-curva);
+}
+/* el mango de cada batuta */
+.mbtn .ic i::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 6px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+  transform: translateY(-50%);
+}
+.mbtn .ic i:nth-child(1) {
+  top: 2px;
+  width: 30px;
+}
+.mbtn .ic i:nth-child(1)::before {
+  left: -1px;
+}
+.mbtn .ic i:nth-child(2) {
+  top: 10px;
+  width: 19px;
+}
+.mbtn .ic i:nth-child(2)::before {
+  right: -1px;
+}
+.mbtn:hover .ic i:nth-child(2) {
+  width: 30px;
+}
+/* abierto: las dos batutas se cruzan en X */
+body.menu-open .mbtn .ic i,
+html.mfrom .mbtn .ic i {
+  top: 6px;
+  width: 30px;
+}
+body.menu-open .mbtn .ic i:nth-child(1),
+html.mfrom .mbtn .ic i:nth-child(1) {
+  transform: rotate(30deg);
+}
+body.menu-open .mbtn .ic i:nth-child(2),
+html.mfrom .mbtn .ic i:nth-child(2) {
+  transform: rotate(-30deg);
+}
+
+/* ---------- panel ---------- */
+.mpanel {
+  display: none;
+  position: fixed;
+  z-index: 21;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: var(--m-alto);
+  overflow: hidden;
+  visibility: hidden;
+  transition: visibility 0s linear var(--m-cerrar);
+}
+body.menu-open .mpanel,
+html.mfrom .mpanel {
+  visibility: visible;
+  transition: none;
+}
+.mwipe,
+.minner {
+  position: absolute;
+  transform-origin: 0 0;
+  will-change: transform;
+  transition: transform var(--m-cerrar) var(--m-curva);
+}
+.mwipe {
+  left: 0;
+  top: calc(-1 * var(--m-extra));
+  width: 100%;
+  height: calc(var(--m-alto) + var(--m-extra));
+  overflow: hidden;
+  background: var(--m-fondo);
+  transform: translateY(var(--m-fuera)) skewY(var(--m-inclina));
+}
+.minner {
+  inset: 0;
+  transform: translateY(calc(-1 * var(--m-fuera))) skewY(calc(-1 * var(--m-inclina)));
+}
+body.menu-open .mwipe,
+body.menu-open .minner {
+  transition-duration: var(--m-abrir);
+}
+body.menu-open .mwipe,
+html.mfrom .mwipe {
+  transform: translateY(0) skewY(var(--m-inclina));
+}
+body.menu-open .minner,
+html.mfrom .minner {
+  transform: translateY(0) skewY(calc(-1 * var(--m-inclina)));
+}
+
+/* abierto y quieto: sin inclinación, para que los textos se vean nítidos */
+.mpanel.mreposo .mwipe,
+.mpanel.mreposo .minner {
+  transform: none;
+  transition: none;
+}
+
+/* el contenido, colocado exactamente sobre la pantalla */
+.mcont {
+  position: absolute;
+  top: var(--m-extra);
+  left: 0;
+  width: 100vw;
+  height: var(--m-alto);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 28px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: clamp(96px, 16vh, 130px) max(6vw, 22px) 30px;
+  color: var(--m-crema);
+}
+/* copia del nombre en el mismo sitio que el de la cabecera, para que el panel la tape sin cambios de color */
+.mtop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  height: 88px;
+  padding: 0 max(5vw, 20px);
+  transition: height 0.5s;
+}
+body:has(#hdr.solid) .mtop {
+  height: 72px;
+}
+.mtop .logo {
+  color: var(--m-crema) !important;
+}
+/* batuta dorada de fondo */
+.mcont::after {
+  content: "";
+  position: absolute;
+  right: -10vw;
+  bottom: 26%;
+  width: 80vw;
+  height: 9px;
+  pointer-events: none;
+  transform: rotate(-28deg);
+  transform-origin: right center;
+  background: radial-gradient(6px 4px at calc(100% - 7px) 50%, rgba(201, 168, 106, 0.6) 96%, transparent),
+    linear-gradient(90deg, rgba(201, 168, 106, 0), rgba(201, 168, 106, 0.5)) 0 50% / calc(100% - 10px) 1px no-repeat;
+}
+
+/* ---------- enlaces: la página actual, la más grande ---------- */
+.mnav {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start !important;
+  gap: clamp(6px, 1.6vh, 14px);
+}
+.mnav a {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--m-crema);
+  text-decoration: none;
+  outline: none;
+  font: 900 clamp(36px, 10.5vw, 68px) / 0.98 Mulish, "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: -0.035em;
+  opacity: 0;
+  transform: translateY(34px) skewY(4deg);
+  transition: opacity 0.3s, transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1), color 0.3s;
+}
+.mnav a::after {
+  display: none !important;
+}
+.mnav a small {
+  margin-top: 0.55em;
+  font: 600 11px/1 Nunito, sans-serif;
+  letter-spacing: 0.14em;
+  color: var(--m-oro);
+}
+.mnav a:nth-child(2) {
+  margin-left: 13vw;
+}
+.mnav a:nth-child(3) {
+  margin-left: 5vw;
+}
+.mnav a:nth-child(4) {
+  margin-left: 17vw;
+}
+.mnav a[aria-current] {
+  font-size: clamp(46px, 14.5vw, 98px);
+}
+.mnav a:nth-child(2)[aria-current] {
+  margin-left: 8vw;
+}
+.mnav a:nth-child(4)[aria-current] {
+  margin-left: 6vw;
+}
+/* relleno dorado y subrayado a la vez, de izquierda a derecha */
+.mnav .t {
+  position: relative;
+  padding-bottom: 0.06em;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  background: linear-gradient(90deg, var(--m-oro) 50%, var(--m-crema) 50%) 100% 0 / 200% 100% no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  transition: background-position 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.mnav .t::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.02em;
+  height: 2px;
+  background: var(--m-oro);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.mnav a:hover .t,
+.mnav a:focus-visible .t,
+body.menu-open .mnav a[aria-current] .t,
+html.mfrom .mnav a[aria-current] .t {
+  background-position: 0 0;
+}
+.mnav a:hover .t::after,
+.mnav a:focus-visible .t::after,
+body.menu-open .mnav a[aria-current] .t::after,
+html.mfrom .mnav a[aria-current] .t::after {
+  transform: scaleX(1);
+}
+
+/* ---------- pie del panel ---------- */
+.mfoot {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px 24px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(251, 248, 243, 0.16);
+  font: 400 14px/1.4 Nunito, sans-serif;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.mfoot a {
+  color: rgba(251, 248, 243, 0.82);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.mfoot a:hover {
+  color: var(--m-oro);
+}
+.mfoot .k {
+  flex-basis: 100%;
+  font: 800 10px/1.4 Mulish, sans-serif;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--m-oro);
+}
+
+/* ---------- entrada escalonada al abrir ---------- */
+body.menu-open .mnav a,
+html.mfrom .mnav a {
+  opacity: 1;
+  transform: none;
+}
+body.menu-open .mnav a:nth-child(1) {
+  transition-delay: 0.14s;
+}
+body.menu-open .mnav a:nth-child(2) {
+  transition-delay: 0.18s;
+}
+body.menu-open .mnav a:nth-child(3) {
+  transition-delay: 0.22s;
+}
+body.menu-open .mnav a:nth-child(4),
+body.menu-open .mnav a[aria-current] .t,
+body.menu-open .mnav a[aria-current] .t::after {
+  transition-delay: 0.26s;
+}
+body.menu-open .mfoot,
+html.mfrom .mfoot {
+  opacity: 1;
+  transition-delay: 0.3s;
+}
+/* al cerrar, el contenido se queda quieto: solo se recoge la lámina */
+body:not(.menu-open) .mnav a,
+body:not(.menu-open) .mfoot {
+  transition: opacity 0s linear 0.4s, transform 0s linear 0.4s;
+}
+body:not(.menu-open) .mnav .t,
+body:not(.menu-open) .mnav .t::after {
+  transition-delay: 0.4s;
+}
+
+/* sin animación: al llegar desde el menú (html.mfrom) o al volver atrás */
+html.mfrom .mpanel *,
+html.mfrom .mpanel *::after,
+html.mfrom .mbtn .ic i,
+html.mquieto .mpanel *,
+html.mquieto .mpanel *::after,
+html.mquieto .mpanel,
+html.mquieto .mbtn .ic i {
+  transition: none !important;
+}
+
+/* ---------- solo en pantallas estrechas ---------- */
+@media (max-width: 760px) {
+  header {
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 16px !important;
+  }
+  header nav {
+    display: none !important;
+  }
+  .mhueco {
+    display: block;
+  }
+  .mbtn {
+    display: inline-flex;
+  }
+  .mpanel {
+    display: block;
+  }
+}
+/* móvil en horizontal: los enlaces en dos filas */
+@media (max-width: 760px) and (max-height: 520px) {
+  .mcont {
+    padding-top: 78px;
+  }
+  .mnav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 4px 28px;
+  }
+  .mnav a,
+  .mnav a:nth-child(n) {
+    margin-left: 0;
+    font-size: clamp(28px, 9vh, 42px) !important;
+  }
+  .mnav a:nth-child(even) {
+    margin-top: 18px;
+  }
+  .mnav a[aria-current] {
+    font-size: clamp(36px, 13vh, 58px) !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mwipe,
+  .minner,
+  .mnav .t,
+  .mnav .t::after,
+  .mnav a,
+  .mfoot,
+  .mbtn .ic i {
+    transition: none !important;
+  }
+}

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prensa · Sancho Almendral</title>
+<meta name="description" content="Lo que dice la prensa de Sancho Almendral.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;800;900&family=Nunito:ital,wght@0,300;0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="css/prensa.css">
+<link rel="stylesheet" href="css/menu.css">
+<!-- si se llega desde el menú del móvil, la página nace con el menú abierto (ver js/comun.js) -->
+<script>try{if(sessionStorage.getItem("mnav")==="1"&&matchMedia("(max-width:760px)").matches)document.documentElement.classList.add("mfrom")}catch(e){}</script>
+</head>
+<body>
+
+
+<header id="hdr">
+  <a class="logo" href="index.html">SANCHO ALMENDRAL</a>
+  <nav aria-label="Principal">
+    <a href="index.html">Biografía</a>
+    <a href="prensa.html" aria-current="page">Prensa</a>
+    <a href="galeria.html">Galería</a>
+    <a href="contacto.html">Contacto</a>
+  </nav>
+  <span class="mhueco" aria-hidden="true"></span>
+</header>
+<!-- menú del móvil (css/menu.css, js/comun.js) -->
+<div class="mpanel" id="mpanel">
+  <div class="mwipe">
+    <div class="minner">
+      <div class="mcont">
+        <div class="mtop" aria-hidden="true"><span class="logo">SANCHO ALMENDRAL</span></div>
+        <nav class="mnav" aria-label="Menú">
+          <a href="index.html"><small>01</small><span class="t">Biografía</span></a>
+          <a href="prensa.html" aria-current="page"><small>02</small><span class="t">Prensa</span></a>
+          <a href="galeria.html"><small>03</small><span class="t">Galería</span></a>
+          <a href="contacto.html"><small>04</small><span class="t">Contacto</span></a>
+        </nav>
+        <div class="mfoot"><span class="k">Director de orquesta · Compositor · Violonchelista</span><a href="mailto:sanchoalmendral@gmail.com">sanchoalmendral@gmail.com</a><a href="https://instagram.com/sanchoalmendral" target="_blank" rel="noopener">Instagram</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+<button class="mbtn" type="button" aria-expanded="false" aria-controls="mpanel" aria-label="Abrir menú"><span class="ic" aria-hidden="true"><i></i><i></i></span></button>
+
+<main>
+  <section class="phero" id="hero">
+    <span class="kick rv">Lo que dice la prensa</span>
+    <h1 class="rv">Prensa</h1>
+    <p class="sub rv" style="--d:.12s">Más de cincuenta apariciones en medios de España, Italia, Alemania y Francia.</p>
+    <a class="kit rv" style="--d:.2s" href="press-kit/Sancho-Almendral-Dossier-de-prensa.pdf" download>Press kit <svg class="kit-b" viewBox="0 0 12 21" aria-hidden="true"><ellipse class="kb-h" cx="6" cy="3.6" rx="2.1" ry="3"/><line class="kb-s" x1="6" y1="6" x2="6" y2="19.5"/><path class="kb-a" d="M2.2 15.6 6 19.5 9.8 15.6"/></svg></a>
+  </section>
+
+  <section class="plist">
+    <ul class="presslist">
+      <li class="rv" data-year="2026" style="--d:0.00s"><q>Ha sido verdaderamente abrumador cómo ha dirigido Sancho Almendral a la Orquesta Sinfónica de Madrid.</q><cite>Elia Martínez, La Razón, 2026 · <a href="https://www.larazon.es/salud/movimientos-director-orquesta-como-cuidados-paliativos_2026032569c3d9f773941a3222cc8984.html" target="_blank" rel="noopener">Leer el artículo</a></cite></li>
+      <li class="rv" data-year="2023" style="--d:0.08s"><q>El joven artista es ya una realidad como compositor e intérprete.</q><cite>Marta Carrasco, ABC, 2023 · <a href="https://www.abc.es/queplan/sevilla/teatro/hamvito-generosa-necesidad-bailar-pausa-20230711111514-nts.html" target="_blank" rel="noopener">Leer el artículo</a></cite></li>
+      <li class="rv" data-year="2025" style="--d:0.00s"><q>Talento emergente della scena europea.</q><span class="tr">Talento emergente de la escena europea.</span><cite>RavennaToday, 2025 · <a href="https://www.ravennatoday.it/eventi/young-musicians-european-orchestra-concerto-di-natale-2025-milano-marittima-chiesa-stella-maris.html" target="_blank" rel="noopener">Leer el artículo</a></cite></li>
+      <li class="rv" data-year="2025" style="--d:0.08s"><q>Ha già portato entusiasmo e rinnovata energia al gruppo.</q><span class="tr">Ya ha aportado entusiasmo y energía renovada al grupo.</span><cite>Il Resto del Carlino, 2025 · <a href="https://www.ilrestodelcarlino.it/cultura/genio-e-gioventu-con-la-79e90c07" target="_blank" rel="noopener">Leer el artículo</a></cite></li>
+      <li class="rv" data-year="2025" style="--d:0.00s"><q>Particolarmente motivato e informato nel sostegno ai giovani.</q><span class="tr">Especialmente motivado e informado en el apoyo a los jóvenes.</span><cite>Forlì24ore, 2025 · <a href="https://www.forli24ore.it/notizie/cultura-spettacoli/2025/10/14/lorchestra-dei-giovani-europei-presenta-la-nuova-stagione-musicale-genio-e-gioventu/" target="_blank" rel="noopener">Leer el artículo</a></cite></li>
+      <li class="rv" data-year="2023" style="--d:0.08s"><q>Escogido entre otros 23 candidatos internacionales.</q><cite>Deia, Bilbao, 2023 · <a href="https://www.deia.eus/aste-nagusia/2023/08/16/sancho-almendral-consolida-nuevo-director-7154154.html" target="_blank" rel="noopener">Leer el artículo</a></cite></li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <span>© 2026 Sancho Almendral</span>
+  <span><a href="#">Aviso legal</a><a href="#">Política de privacidad</a></span>
+</footer>
+
+<script src="js/paginas.js"></script>
+<script src="js/comun.js"></script>
+</body>
+</html>

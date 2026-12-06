@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contacto · Sancho Almendral</title>
+<meta name="description" content="Contacto de Sancho Almendral para prensa, entrevistas y partituras.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;800;900&family=Nunito:ital,wght@0,300;0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="css/contacto.css">
+<link rel="stylesheet" href="css/menu.css">
+<!-- si se llega desde el menú del móvil, la página nace con el menú abierto (ver js/comun.js) -->
+<script>try{if(sessionStorage.getItem("mnav")==="1"&&matchMedia("(max-width:760px)").matches)document.documentElement.classList.add("mfrom")}catch(e){}</script>
+</head>
+<body>
+
+<div class="photo" aria-hidden="true"><img src="img/sancho-retrato-contacto.jpg" alt=""></div>
+
+<header id="hdr">
+  <a class="logo" href="index.html">SANCHO ALMENDRAL</a>
+  <nav aria-label="Principal">
+    <a href="index.html">Biografía</a>
+    <a href="prensa.html">Prensa</a>
+    <a href="galeria.html">Galería</a>
+    <a href="contacto.html" aria-current="page">Contacto</a>
+  </nav>
+  <span class="mhueco" aria-hidden="true"></span>
+</header>
+<!-- menú del móvil (css/menu.css, js/comun.js) -->
+<div class="mpanel" id="mpanel">
+  <div class="mwipe">
+    <div class="minner">
+      <div class="mcont">
+        <div class="mtop" aria-hidden="true"><span class="logo">SANCHO ALMENDRAL</span></div>
+        <nav class="mnav" aria-label="Menú">
+          <a href="index.html"><small>01</small><span class="t">Biografía</span></a>
+          <a href="prensa.html"><small>02</small><span class="t">Prensa</span></a>
+          <a href="galeria.html"><small>03</small><span class="t">Galería</span></a>
+          <a href="contacto.html" aria-current="page"><small>04</small><span class="t">Contacto</span></a>
+        </nav>
+        <div class="mfoot"><span class="k">Director de orquesta · Compositor · Violonchelista</span><a href="mailto:sanchoalmendral@gmail.com">sanchoalmendral@gmail.com</a><a href="https://instagram.com/sanchoalmendral" target="_blank" rel="noopener">Instagram</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+<button class="mbtn" type="button" aria-expanded="false" aria-controls="mpanel" aria-label="Abrir menú"><span class="ic" aria-hidden="true"><i></i><i></i></span></button>
+
+<main>
+  <section class="hero" id="hero">
+    <span class="kick rv">Información de</span>
+    <h1 class="rv">Contacto</h1>
+    <p class="sub rv" style="--d:.12s">Para prensa y entrevistas, escribe directamente o a través del formulario.</p>
+    <span class="cue" aria-hidden="true"></span>
+  </section>
+
+  <section class="contact" id="datos">
+    <div class="side">
+      <div class="col rv">
+      <h2>Email</h2>
+      <p><a href="mailto:sanchoalmendral@gmail.com">sanchoalmendral@gmail.com</a></p>
+    </div>
+    <div class="col rv" style="--d:.1s">
+      <h2>Redes</h2>
+      <p class="redes"><a href="https://www.facebook.com/sancho.almendral/" target="_blank" rel="noopener">Facebook</a><a href="https://instagram.com/sanchoalmendral" target="_blank" rel="noopener">Instagram</a></p>
+    </div>
+    </div>
+    <div class="form" id="escribe">
+      <form id="f" class="rv" style="--d:.12s" novalidate>
+      <div class="row">
+        <div><label for="nombre">Nombre</label><input id="nombre" name="nombre" autocomplete="name" required></div>
+        <div><label for="email">Correo electrónico</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+      </div>
+      <div><label for="mensaje">Mensaje</label><textarea id="mensaje" name="mensaje" required></textarea></div>
+      <label class="check"><input type="checkbox" id="ok" required><span>He leído la <a href="#">política de privacidad</a> y acepto que mis datos se usen solo para responder a este mensaje.</span></label>
+      <button class="send" type="submit">Enviar mensaje</button>
+      <p class="note" id="note" role="status"></p>
+    </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>© 2026 Sancho Almendral</span>
+  <span><a href="#">Aviso legal</a><a href="#">Política de privacidad</a></span>
+</footer>
+
+<script src="js/paginas.js"></script>
+<script src="js/contacto.js"></script>
+<script src="js/comun.js"></script>
+</body>
+</html>

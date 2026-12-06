@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Galería · Sancho Almendral</title>
+<meta name="description" content="Galería de fotos de Sancho Almendral, director de orquesta.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;800;900&family=Nunito:ital,wght@0,300;0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="css/galeria.css">
+<link rel="stylesheet" href="css/menu.css">
+<!-- si se llega desde el menú del móvil, la página nace con el menú abierto (ver js/comun.js) -->
+<script>try{if(sessionStorage.getItem("mnav")==="1"&&matchMedia("(max-width:760px)").matches)document.documentElement.classList.add("mfrom")}catch(e){}</script>
+</head>
+<body>
+
+
+<header id="hdr">
+  <a class="logo" href="index.html">SANCHO ALMENDRAL</a>
+  <nav aria-label="Principal">
+    <a href="index.html">Biografía</a>
+    <a href="prensa.html">Prensa</a>
+    <a href="galeria.html" aria-current="page">Galería</a>
+    <a href="contacto.html">Contacto</a>
+  </nav>
+  <span class="mhueco" aria-hidden="true"></span>
+</header>
+<!-- menú del móvil (css/menu.css, js/comun.js) -->
+<div class="mpanel" id="mpanel">
+  <div class="mwipe">
+    <div class="minner">
+      <div class="mcont">
+        <div class="mtop" aria-hidden="true"><span class="logo">SANCHO ALMENDRAL</span></div>
+        <nav class="mnav" aria-label="Menú">
+          <a href="index.html"><small>01</small><span class="t">Biografía</span></a>
+          <a href="prensa.html"><small>02</small><span class="t">Prensa</span></a>
+          <a href="galeria.html" aria-current="page"><small>03</small><span class="t">Galería</span></a>
+          <a href="contacto.html"><small>04</small><span class="t">Contacto</span></a>
+        </nav>
+        <div class="mfoot"><span class="k">Director de orquesta · Compositor · Violonchelista</span><a href="mailto:sanchoalmendral@gmail.com">sanchoalmendral@gmail.com</a><a href="https://instagram.com/sanchoalmendral" target="_blank" rel="noopener">Instagram</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+<button class="mbtn" type="button" aria-expanded="false" aria-controls="mpanel" aria-label="Abrir menú"><span class="ic" aria-hidden="true"><i></i><i></i></span></button>
+
+<main>
+  <section class="phero" id="hero">
+    <span class="kick rv">Retratos · J&amp;R</span>
+    <h1 class="rv">Galería</h1>
+  </section>
+
+  <section class="gal">
+    <ul class="grid">
+      <li class="ph rv" style="--d:0.00s"><button type="button" data-i="0" data-credit="J&R" aria-label="Ampliar foto 1: Sancho Almendral dirigiendo, con la batuta cruzando el rostro, en blanco y negro"><img src="img/galeria-dirigiendo-bn.jpg" alt="Sancho Almendral dirigiendo, con la batuta cruzando el rostro, en blanco y negro" loading="lazy"></button></li>
+      <li class="ph rv" style="--d:0.08s"><button type="button" data-i="1" data-credit="J&R" aria-label="Ampliar foto 2: Sancho Almendral de perfil, con frac y la batuta en la mano"><img src="img/galeria-perfil-batuta.jpg" alt="Sancho Almendral de perfil, con frac y la batuta en la mano" loading="lazy"></button></li>
+      <li class="ph rv" style="--d:0.16s"><button type="button" data-i="2" data-credit="J&R" aria-label="Ampliar foto 3: Retrato en blanco y negro con la batuta vertical ante el rostro y las manos unidas"><img src="img/galeria-batuta-rostro-bn.jpg" alt="Retrato en blanco y negro con la batuta vertical ante el rostro y las manos unidas" loading="lazy"></button></li>
+      <li class="ph rv" style="--d:0.00s"><button type="button" data-i="3" data-credit="J&R" aria-label="Ampliar foto 4: Sancho Almendral con frac, sosteniendo la batuta con las dos manos"><img src="img/galeria-frac-batuta.jpg" alt="Sancho Almendral con frac, sosteniendo la batuta con las dos manos" loading="lazy"></button></li>
+      <li class="ph rv" style="--d:0.08s"><button type="button" data-i="4" data-credit="J&R" aria-label="Ampliar foto 5: Retrato en blanco y negro con las manos unidas ante el rostro"><img src="img/galeria-manos-bn.jpg" alt="Retrato en blanco y negro con las manos unidas ante el rostro" loading="lazy"></button></li>
+      <li class="ph rv concert" style="--d:0.16s"><button type="button" data-i="5" data-credit="Roberto Alcain" aria-label="Ampliar foto 6: Sancho Almendral dirigiendo en concierto"><img src="img/galeria-concierto-alcain.jpg" alt="Sancho Almendral dirigiendo en concierto" loading="lazy"></button></li>
+    </ul>
+    <p class="credit rv">Fotografías: J&amp;R y Roberto Alcain. Si las usas en prensa, cita a los autores.</p>
+  </section>
+</main>
+
+<div class="lb" id="lb" hidden>
+  <button class="lb-x" type="button" aria-label="Cerrar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 2l16 16M18 2 2 18"/></svg></button>
+  <button class="lb-p" type="button" aria-label="Foto anterior"><svg viewBox="0 0 48 16" aria-hidden="true"><path d="M47 8H2M9 1 2 8l7 7"/></svg></button>
+  <figure><img id="lbimg" alt=""><figcaption id="lbcap"></figcaption></figure>
+  <button class="lb-n" type="button" aria-label="Foto siguiente"><svg viewBox="0 0 48 16" aria-hidden="true"><path d="M1 8h45M39 1l7 7-7 7"/></svg></button>
+</div>
+
+<footer>
+  <span>© 2026 Sancho Almendral</span>
+  <span><a href="#">Aviso legal</a><a href="#">Política de privacidad</a></span>
+</footer>
+
+<script src="js/paginas.js"></script>
+<script src="js/galeria.js"></script>
+<script src="js/comun.js"></script>
+</body>
+</html>
