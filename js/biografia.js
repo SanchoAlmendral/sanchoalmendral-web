@@ -13,7 +13,6 @@
     const recorrido = html.scrollHeight - innerHeight;
     foto.style.setProperty("--p", Math.min(1, y / (innerHeight * 1.4)).toFixed(3));
     cabecera.classList.toggle("solid", y > innerHeight * 0.6);
-    body.classList.toggle("scrolled", y > 40);
     body.classList.toggle("end-reached", y + innerHeight > html.scrollHeight - 60);
     arriba.style.setProperty("--p", (recorrido > 0 ? y / recorrido : 0).toFixed(3));
     pendiente = false;
