@@ -6,6 +6,7 @@
   const fotos = [...document.querySelectorAll(".ph button")];
   let actual = 0;
   let antes = null;
+  const FOTO = { es: "Fotografía", en: "Photo", it: "Foto" }[document.documentElement.lang] || "Fotografía";
 
   const mostrar = (i) => {
     actual = (i + fotos.length) % fotos.length;
@@ -13,7 +14,7 @@
     const autor = fotos[actual].dataset.credit;
     img.src = original.src;
     img.alt = original.alt;
-    pie.textContent = original.alt + (autor ? " · Fotografía: " + autor : "");
+    pie.textContent = original.alt + (autor ? " · " + FOTO + ": " + autor : "");
     img.style.animation = "none";
     void img.offsetWidth; /* reinicia la animación de entrada */
     img.style.animation = "";

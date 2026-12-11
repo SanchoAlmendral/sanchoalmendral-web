@@ -80,7 +80,7 @@ header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
+  gap: 16px;
   padding: 22px max(5vw, 20px);
   transition: padding 0.5s;
 }
@@ -111,15 +111,14 @@ header.solid::before {
   text-decoration: none;
   color: var(--crema);
 }
-header .logo,
-header nav a {
+header .logo {
   transition: color 0.15s 0.12s;
 }
 header.solid .logo {
   color: var(--ink);
 }
 
-/* enlaces (estas reglas de «nav» también las usa el menú del móvil, que las ajusta en menu.css) */
+/* enlaces del menú (menu.css los ajusta para el panel) */
 nav {
   display: flex;
   gap: clamp(14px, 2.4vw, 34px);
@@ -153,24 +152,6 @@ nav a:hover::after,
 nav a[aria-current]::after {
   transform: scaleX(1);
   transform-origin: left;
-}
-header nav a {
-  color: rgba(251, 248, 243, 0.9);
-}
-header nav a[aria-current] {
-  color: #fff;
-}
-header nav a::after {
-  background: var(--crema);
-}
-header.solid nav a {
-  color: var(--soft);
-}
-header.solid nav a[aria-current] {
-  color: var(--ink);
-}
-header.solid nav a::after {
-  background: var(--ink);
 }
 
 /* ---------- portada ---------- */
@@ -453,12 +434,11 @@ main {
 .baton .stick {
   stroke: rgba(18, 18, 20, 0.18);
 }
-/* la batuta se va «encendiendo» según bajas (--p lo pone js/biografia.js) */
+/* la batuta se va «encendiendo» según bajas: js/biografia.js mueve el trazo en cada fotograma */
 .baton .lit {
   stroke: var(--ink);
   stroke-dasharray: 48;
-  stroke-dashoffset: calc(48 - 48 * var(--p, 0));
-  transition: stroke-dashoffset 0.15s linear;
+  stroke-dashoffset: 48;
 }
 .baton ellipse {
   fill: var(--ink);
@@ -615,9 +595,6 @@ footer a:hover {
   }
   .logo {
     font-size: 15px;
-  }
-  nav a {
-    font-size: 12px;
   }
   .hero,
   .sec {

@@ -1,7 +1,8 @@
 /* =========================================================================
    Código común a todas las páginas
    1. El título grande nunca se sale de la pantalla.
-   2. Menú del móvil.
+   2. Menú (botón de batutas y panel).
+   3. Selector de idioma.
    ========================================================================= */
 
 /* 1. Si el título (h1) no cabe en su caja, se reduce lo justo. */
@@ -26,7 +27,10 @@
   addEventListener("resize", ajustar);
 })();
 
-/* 2. Menú del móvil.
+/* textos del botón del menú en cada idioma: [abrir, cerrar] */
+const TXT_MENU = { es: ["Abrir menú", "Cerrar menú"], en: ["Open menu", "Close menu"], it: ["Apri il menu", "Chiudi il menu"] };
+
+/* 2. Menú (botón de batutas y panel).
    - El botón abre y cierra el panel; Esc también lo cierra.
    - Al tocar otra página, el menú no se cierra sobre la página vieja: la nueva carga
      con el menú ya abierto (clase html.mfrom, puesta en el <head>) y se recoge encima. */
@@ -55,8 +59,9 @@
     }
     body.classList.toggle("menu-open", abierto);
     btn.setAttribute("aria-expanded", abierto);
-    btn.setAttribute("aria-label", abierto ? "Cerrar menú" : "Abrir menú");
+    btn.setAttribute("aria-label", (TXT_MENU[document.documentElement.lang] || TXT_MENU.es)[abierto ? 1 : 0]);
     panel.inert = !abierto;
+    if (!abierto) document.querySelectorAll("details.lang").forEach((d) => (d.open = false)); /* el selector de idioma se va con el menú */
     panel.setAttribute("aria-hidden", !abierto);
     if (abierto) {
       panel.classList.remove("mreposo");
@@ -105,9 +110,13 @@
   });
 
   panel.querySelectorAll(".mnav a").forEach((a) =>
-    a.addEventListener("click", () => {
-      if (a.hasAttribute("aria-current")) return poner(false);
-      try { sessionStorage.setItem("mnav", "1"); } catch (e) {}
+    a.addEventListener("click", (e) => {
+      /* la página en la que ya estás: solo se cierra el menú */
+      if (a.hasAttribute("aria-current")) {
+        e.preventDefault();
+        return poner(false);
+      }
+      try { sessionStorage.setItem("mnav", "1"); } catch (err) {}
     })
   );
 
@@ -117,8 +126,37 @@
       btn.focus();
     }
   });
-  matchMedia("(min-width: 761px)").addEventListener("change", (e) => { if (e.matches) poner(false); });
   /* al volver con «atrás», la página aparece con el menú cerrado */
   addEventListener("pagehide", () => sinAnimar(() => poner(false)));
   addEventListener("pageshow", (e) => { if (e.persisted) sinAnimar(() => poner(false)); });
+})();
+
+/* 3. Selector de idioma (solo se ve con el menú abierto).
+   - Al elegir otro idioma, la página nueva nace con el menú abierto y se recoge encima,
+     igual que al tocar una página del menú.
+   - El idioma en el que ya estás solo cierra la lista. La lista se cierra también al tocar
+     fuera o con Esc (el primer Esc cierra la lista; el segundo, el menú). */
+(() => {
+  const sel = document.querySelector("details.lang");
+  if (!sel) return;
+  sel.querySelectorAll(".lang-m a").forEach((a) =>
+    a.addEventListener("click", (e) => {
+      if (a.hasAttribute("aria-current")) {
+        e.preventDefault();
+        sel.open = false;
+        return;
+      }
+      try { sessionStorage.setItem("mnav", "1"); } catch (err) {}
+    })
+  );
+  document.addEventListener("click", (e) => {
+    if (sel.open && !sel.contains(e.target)) sel.open = false;
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && sel.open) {
+      e.stopPropagation();
+      sel.open = false;
+      sel.querySelector("summary").focus();
+    }
+  });
 })();

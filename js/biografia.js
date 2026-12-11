@@ -6,6 +6,7 @@
   const cabecera = document.getElementById("hdr");
   const arriba = document.getElementById("top");
   const foto = document.querySelector(".photo");
+  const trazo = arriba.querySelector(".lit");
 
   let pendiente = false;
   const alBajar = () => {
@@ -14,7 +15,9 @@
     foto.style.setProperty("--p", Math.min(1, y / (innerHeight * 1.4)).toFixed(3));
     cabecera.classList.toggle("solid", y > innerHeight * 0.6);
     body.classList.toggle("end-reached", y + innerHeight > html.scrollHeight - 60);
-    arriba.style.setProperty("--p", (recorrido > 0 ? y / recorrido : 0).toFixed(3));
+    /* la batuta se «enciende» según bajas. El trazo se pone aquí, en cada fotograma, sin variables
+       ni transición CSS: así Safari lo pinta siempre (antes se quedaba claro mientras hacías scroll). */
+    trazo.style.strokeDashoffset = (48 - 48 * (recorrido > 0 ? y / recorrido : 0)).toFixed(2);
     pendiente = false;
   };
   addEventListener("scroll", () => { if (!pendiente) { pendiente = true; requestAnimationFrame(alBajar); } }, { passive: true });

@@ -87,7 +87,7 @@ header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
+  gap: 16px;
   padding: 22px max(5vw, 20px);
   transition:
     background 0.5s,
@@ -112,7 +112,7 @@ header.solid .logo {
   color: var(--ink);
 }
 
-/* enlaces (estas reglas de «nav» también las usa el menú del móvil, que las ajusta en menu.css) */
+/* enlaces del menú (menu.css los ajusta para el panel) */
 nav {
   display: flex;
   gap: clamp(14px, 2.4vw, 34px);
@@ -146,24 +146,6 @@ nav a:hover::after,
 nav a[aria-current]::after {
   transform: scaleX(1);
   transform-origin: left;
-}
-header nav a {
-  color: rgba(251, 248, 243, 0.9);
-}
-header nav a[aria-current] {
-  color: #fff;
-}
-header nav a::after {
-  background: var(--crema);
-}
-header.solid nav a {
-  color: var(--soft);
-}
-header.solid nav a[aria-current] {
-  color: var(--ink);
-}
-header.solid nav a::after {
-  background: var(--ink);
 }
 
 /* ---------- portada: «Información de / Contacto» sobre la foto ---------- */

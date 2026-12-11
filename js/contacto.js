@@ -4,6 +4,32 @@
   const aviso = document.getElementById("note");
   const boton = form.querySelector(".send");
 
+  /* mensajes en el idioma de la página */
+  const TEXTOS = {
+    es: {
+      privacidad: "Falta aceptar la política de privacidad.",
+      campo: (c) => "Revisa el campo «" + c + "».",
+      enviando: "Enviando…",
+      ok: "¡Gracias! Tu mensaje ha llegado. Te responderé lo antes posible.",
+      error: "No se ha podido enviar. Inténtalo de nuevo o escribe a info@sanchoalmendral.com.",
+    },
+    en: {
+      privacidad: "Please accept the privacy policy.",
+      campo: (c) => "Please check the “" + c + "” field.",
+      enviando: "Sending…",
+      ok: "Thank you! Your message has arrived. I will reply as soon as possible.",
+      error: "The message could not be sent. Please try again or write to info@sanchoalmendral.com.",
+    },
+    it: {
+      privacidad: "Devi accettare l’informativa sulla privacy.",
+      campo: (c) => "Controlla il campo «" + c + "».",
+      enviando: "Invio in corso…",
+      ok: "Grazie! Il tuo messaggio è arrivato. Ti risponderò il prima possibile.",
+      error: "Non è stato possibile inviare il messaggio. Riprova o scrivi a info@sanchoalmendral.com.",
+    },
+  };
+  const T = TEXTOS[document.documentElement.lang] || TEXTOS.es;
+
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     aviso.classList.remove("ok");
@@ -14,15 +40,15 @@
     );
     if (falta) {
       aviso.textContent = falta.type === "checkbox"
-        ? "Falta aceptar la política de privacidad."
-        : "Revisa el campo «" + form.querySelector('label[for="' + falta.id + '"]').textContent.trim() + "».";
+        ? T.privacidad
+        : T.campo(form.querySelector('label[for="' + falta.id + '"]').textContent.trim());
       falta.focus();
       return;
     }
 
     /* 2. Enviar */
     boton.disabled = true;
-    aviso.textContent = "Enviando…";
+    aviso.textContent = T.enviando;
     try {
       const datos = Object.fromEntries(new FormData(form));
       delete datos.botcheck;
@@ -36,9 +62,9 @@
       if (!r.ok || !res.success) throw new Error(res.message || "error");
       form.reset();
       aviso.classList.add("ok");
-      aviso.textContent = "¡Gracias! Tu mensaje ha llegado. Te responderé lo antes posible.";
+      aviso.textContent = T.ok;
     } catch (err) {
-      aviso.textContent = "No se ha podido enviar. Inténtalo de nuevo o escribe a info@sanchoalmendral.com.";
+      aviso.textContent = T.error;
     } finally {
       boton.disabled = false;
     }

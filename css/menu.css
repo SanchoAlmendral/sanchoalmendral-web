@@ -1,6 +1,6 @@
 /* =========================================================================
-   Menú del móvil (hasta 760 px): botón de batutas y panel oscuro
-   que entra y sale en diagonal.
+   Menú (en todas las pantallas): botón de batutas y panel oscuro
+   que entra y sale en diagonal, y el selector de idioma.
 
    El panel se anima solo con transform (desplazar + inclinar). El navegador
    lo mueve en su propia capa, sin redibujar la página, y por eso no hay
@@ -44,13 +44,13 @@ body.menu-open .top {
 /* Va fuera de la cabecera, fijo y por encima del panel. En la cabecera queda un hueco (.mhueco) con su tamaño.
    Es blanco con mezcla «diferencia»: se ve oscuro sobre crema y claro sobre oscuro en cada instante. */
 .mhueco {
-  display: none;
+  display: block;
   width: 44px;
   height: 44px;
   flex: none;
 }
 .mbtn {
-  display: none;
+  display: inline-flex;
   position: fixed;
   z-index: 22;
   top: 22px;
@@ -135,7 +135,6 @@ html.mfrom .mbtn .ic i:nth-child(2) {
 
 /* ---------- panel ---------- */
 .mpanel {
-  display: none;
   position: fixed;
   z-index: 21;
   top: 0;
@@ -332,7 +331,7 @@ html.mfrom .mnav a[aria-current] .t::after {
   z-index: 1;
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
+  justify-content: flex-start; /* el correo e Instagram juntos, a la izquierda */
   gap: 10px 24px;
   padding-top: 18px;
   border-top: 1px solid rgba(251, 248, 243, 0.16);
@@ -398,28 +397,130 @@ html.mfrom .mbtn .ic i,
 html.mquieto .mpanel *,
 html.mquieto .mpanel *::after,
 html.mquieto .mpanel,
-html.mquieto .mbtn .ic i {
+html.mquieto .mbtn .ic i,
+html.mquieto .lang {
   transition: none !important;
 }
 
-/* ---------- solo en pantallas estrechas ---------- */
-@media (max-width: 760px) {
-  header {
-    flex-direction: row !important;
-    align-items: center !important;
-    gap: 16px !important;
+/* ---------- selector de idioma ---------- */
+/* Una sola pestaña, fija junto al botón de batutas y por encima del panel. Solo aparece con el
+   menú abierto (entra con el resto del contenido del panel) y se va al cerrarlo. Enseña la
+   bandera del idioma en el que estás y, al pulsarla, se despliegan las tres. */
+.lang {
+  position: fixed;
+  z-index: 22;
+  top: 22px;
+  right: calc(max(5vw, 20px) + 44px); /* pegada al botón de batutas */
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.15s,
+    visibility 0s linear 0.15s,
+    top 0.5s;
+}
+body.menu-open .lang,
+html.mfrom .lang {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 0.25s 0.25s,
+    visibility 0s,
+    top 0.5s;
+}
+body:has(#hdr.solid) .lang {
+  top: 14px;
+}
+.lang summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 44px; /* como el botón: fácil de pulsar con el dedo */
+  padding: 0 6px 0 8px;
+  list-style: none;
+  cursor: pointer;
+  color: var(--m-crema); /* siempre sobre el panel oscuro */
+  -webkit-tap-highlight-color: transparent;
+}
+.lang summary::-webkit-details-marker {
+  display: none;
+}
+.lang summary:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -6px;
+  border-radius: 6px;
+}
+.lang .flecha {
+  width: 7px;
+  height: 4px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  transition: transform 0.2s;
+}
+.lang[open] .flecha {
+  transform: rotate(180deg);
+}
+.bandera {
+  flex: none;
+  width: 18px;
+  height: 12px;
+  border-radius: 2px;
+}
+/* en la pestaña cerrada, la bandera pequeña */
+.lang summary .bandera {
+  width: 12px;
+  height: 8px;
+  border-radius: 1px;
+}
+/* la lista que se despliega */
+.lang-m {
+  position: absolute;
+  top: calc(100% - 6px);
+  right: 0;
+  display: grid;
+  padding: 4px;
+  background: var(--m-crema);
+  border-radius: 10px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+  animation: lang-abre 0.18s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+@keyframes lang-abre {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
   }
-  header nav {
-    display: none !important;
+}
+.lang-m a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 10px;
+  border-radius: 6px;
+  transition: background 0.15s;
+}
+.lang-m a:hover,
+.lang-m a:focus-visible {
+  background: rgba(18, 18, 20, 0.06);
+  outline: none;
+}
+/* el idioma actual: con un subrayado dorado debajo de la bandera */
+.lang-m a.on {
+  box-shadow: inset 0 -2px 0 var(--m-oro);
+  border-radius: 6px 6px 2px 2px;
+}
+/* móviles muy estrechos: junto al nombre no cabe; va debajo del nombre */
+@media (max-width: 349px) {
+  .lang {
+    top: 44px;
+    left: calc(max(5vw, 20px) - 8px);
+    right: auto;
   }
-  .mhueco {
-    display: block;
+  body:has(#hdr.solid) .lang {
+    top: 36px;
   }
-  .mbtn {
-    display: inline-flex;
-  }
-  .mpanel {
-    display: block;
+  .lang-m {
+    right: auto;
+    left: 0;
   }
 }
 /* móvil en horizontal: los enlaces en dos filas */

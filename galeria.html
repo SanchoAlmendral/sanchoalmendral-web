@@ -6,6 +6,11 @@
 <title>Galería · Sancho Almendral, director de orquesta</title>
 <meta name="description" content="Fotografías de Sancho Almendral, director de orquesta, en concierto y en retrato.">
 <link rel="canonical" href="https://sanchoalmendral.com/galeria.html">
+<!-- versiones en otros idiomas -->
+<link rel="alternate" hreflang="es" href="https://sanchoalmendral.com/galeria.html">
+<link rel="alternate" hreflang="en" href="https://sanchoalmendral.com/en/gallery.html">
+<link rel="alternate" hreflang="it" href="https://sanchoalmendral.com/it/galleria.html">
+<link rel="alternate" hreflang="x-default" href="https://sanchoalmendral.com/galeria.html">
 <!-- vista previa al compartir (WhatsApp, Facebook, LinkedIn…) -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sancho Almendral">
@@ -24,19 +29,13 @@
 <link rel="stylesheet" href="css/galeria.css">
 <link rel="stylesheet" href="css/menu.css">
 <!-- si se llega desde el menú del móvil, la página nace con el menú abierto (ver js/comun.js) -->
-<script>try{if(sessionStorage.getItem("mnav")==="1"&&matchMedia("(max-width:760px)").matches)document.documentElement.classList.add("mfrom")}catch(e){}</script>
+<script>try{if(sessionStorage.getItem("mnav")==="1")document.documentElement.classList.add("mfrom")}catch(e){}</script>
 </head>
 <body>
 
 
 <header id="hdr">
   <a class="logo" href="index.html">SANCHO ALMENDRAL</a>
-  <nav aria-label="Principal">
-    <a href="index.html">Biografía</a>
-    <a href="prensa.html">Prensa</a>
-    <a href="galeria.html" aria-current="page">Galería</a>
-    <a href="contacto.html">Contacto</a>
-  </nav>
   <span class="mhueco" aria-hidden="true"></span>
 </header>
 <!-- menú del móvil (css/menu.css, js/comun.js) -->
@@ -57,6 +56,7 @@
   </div>
 </div>
 <button class="mbtn" type="button" aria-expanded="false" aria-controls="mpanel" aria-label="Abrir menú"><span class="ic" aria-hidden="true"><i></i><i></i></span></button>
+<details class="lang"><summary aria-label="Idioma: Español"><svg class="bandera" viewBox="0 0 3 2" aria-hidden="true"><rect width="3" height="2" fill="#AA151B"/><rect y=".5" width="3" height="1" fill="#F1BF00"/></svg><svg class="flecha" viewBox="0 0 8 5" aria-hidden="true"><path d="M.7.7 4 4 7.3.7"/></svg></summary><div class="lang-m"><a href="galeria.html" hreflang="es" lang="es" aria-label="Español" class="on" aria-current="true"><svg class="bandera" viewBox="0 0 3 2" aria-hidden="true"><rect width="3" height="2" fill="#AA151B"/><rect y=".5" width="3" height="1" fill="#F1BF00"/></svg></a><a href="en/gallery.html" hreflang="en" lang="en" aria-label="English"><svg class="bandera" viewBox="0 0 60 30" aria-hidden="true"><rect width="60" height="30" fill="#012169"/><path d="M0 0l60 30M60 0 0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30M60 0 0 30" stroke="#C8102E" stroke-width="2.5"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></svg></a><a href="it/galleria.html" hreflang="it" lang="it" aria-label="Italiano"><svg class="bandera" viewBox="0 0 3 2" aria-hidden="true"><rect width="1" height="2" fill="#009246"/><rect x="1" width="1" height="2" fill="#F1F2F1"/><rect x="2" width="1" height="2" fill="#CE2B37"/></svg></a></div></details>
 
 <main>
   <section class="phero" id="hero">
