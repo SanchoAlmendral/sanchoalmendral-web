@@ -39,7 +39,7 @@
           <a href="galeria.html"><small>03</small><span class="t">Galería</span></a>
           <a href="contacto.html" aria-current="page"><small>04</small><span class="t">Contacto</span></a>
         </nav>
-        <div class="mfoot"><span class="k">Director de orquesta · Compositor · Violonchelista</span><a href="mailto:sanchoalmendral@gmail.com">sanchoalmendral@gmail.com</a><a href="https://instagram.com/sanchoalmendral" target="_blank" rel="noopener">Instagram</a></div>
+        <div class="mfoot"><span class="k">Director de orquesta · Compositor · Violonchelista</span><a href="mailto:info@sanchoalmendral.com">info@sanchoalmendral.com</a><a href="https://instagram.com/sanchoalmendral" target="_blank" rel="noopener">Instagram</a></div>
       </div>
     </div>
   </div>
@@ -58,7 +58,7 @@
     <div class="side">
       <div class="col rv">
       <h2>Email</h2>
-      <p><a href="mailto:sanchoalmendral@gmail.com">sanchoalmendral@gmail.com</a></p>
+      <p><a href="mailto:info@sanchoalmendral.com">info@sanchoalmendral.com</a></p>
     </div>
     <div class="col rv" style="--d:.1s">
       <h2>Redes</h2>
@@ -66,12 +66,17 @@
     </div>
     </div>
     <div class="form" id="escribe">
-      <form id="f" class="rv" style="--d:.12s" novalidate>
+      <form id="f" class="rv" style="--d:.12s" action="https://api.web3forms.com/submit" method="POST" novalidate>
+      <!-- envío a info@sanchoalmendral.com mediante Web3Forms (la clave puede ser pública) -->
+      <input type="hidden" name="access_key" value="1c99218f-61db-4ec2-baf7-473506b0513e">
+      <input type="hidden" name="subject" value="Mensaje desde sanchoalmendral.com">
+      <input type="hidden" name="from_name" value="Web de Sancho Almendral">
+      <input type="checkbox" name="botcheck" class="trampa" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="row">
-        <div><label for="nombre">Nombre</label><input id="nombre" name="nombre" autocomplete="name" required></div>
+        <div><label for="nombre">Nombre</label><input id="nombre" name="name" autocomplete="name" required></div>
         <div><label for="email">Correo electrónico</label><input id="email" name="email" type="email" autocomplete="email" required></div>
       </div>
-      <div><label for="mensaje">Mensaje</label><textarea id="mensaje" name="mensaje" required></textarea></div>
+      <div><label for="mensaje">Mensaje</label><textarea id="mensaje" name="message" required></textarea></div>
       <label class="check"><input type="checkbox" id="ok" required><span>He leído la <a href="legal.html#privacidad">política de privacidad</a> y acepto que mis datos se usen solo para responder a este mensaje.</span></label>
       <button class="send" type="submit">Enviar mensaje</button>
       <p class="note" id="note" role="status"></p>
