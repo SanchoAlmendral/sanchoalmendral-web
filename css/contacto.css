@@ -29,32 +29,26 @@ a {
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  display: flex;
-  justify-content: center;
+  overflow: hidden;
+  /* capa propia y estable: evita que Safari deje de pintar la foto */
+  transform: translateZ(0);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
 }
+/* foto centrada, a toda la altura y subida un 9 % (sin transform, que en Safari la hacía desaparecer) */
 .photo img {
+  position: absolute;
+  top: -9%;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
   height: 100%;
   width: auto;
-  max-width: none;
+  max-width: 100%;
   object-fit: cover;
   opacity: calc(1 - var(--p, 0) * 0.94);
-}
-/* bordes laterales fundidos con un degradado encima (sin mask-image: en Safari hacía parpadear la foto) */
-.pf {
-  position: relative;
-  height: 100%;
-  min-width: 0;
-}
-.pf img {
-  display: block;
-  width: 100%;
-}
-.pf::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background: linear-gradient(90deg, #111 0, rgba(17, 17, 17, 0) 18%, rgba(17, 17, 17, 0) 82%, #111 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 18%, #000 82%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 18%, #000 82%, transparent 100%);
 }
 .photo::after {
   content: "";
@@ -548,9 +542,6 @@ h1 {
 }
 .hero {
   padding-bottom: calc(6vw + 24px) !important;
-}
-.photo img {
-  transform: translateY(-9%);
 }
 
 .col a {
