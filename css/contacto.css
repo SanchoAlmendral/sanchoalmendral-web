@@ -38,8 +38,23 @@ a {
   max-width: none;
   object-fit: cover;
   opacity: calc(1 - var(--p, 0) * 0.94);
-  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 18%, #000 82%, transparent 100%);
-  mask-image: linear-gradient(90deg, transparent 0, #000 18%, #000 82%, transparent 100%);
+}
+/* bordes laterales fundidos con un degradado encima (sin mask-image: en Safari hacía parpadear la foto) */
+.pf {
+  position: relative;
+  height: 100%;
+  min-width: 0;
+}
+.pf img {
+  display: block;
+  width: 100%;
+}
+.pf::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(90deg, #111 0, rgba(17, 17, 17, 0) 18%, rgba(17, 17, 17, 0) 82%, #111 100%);
 }
 .photo::after {
   content: "";
