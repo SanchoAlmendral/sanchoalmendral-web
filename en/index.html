@@ -27,7 +27,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Sancho Almendral", "url": "https://sanchoalmendral.com/en/", "image": "https://sanchoalmendral.com/img/sancho-retrato-batuta.jpg", "jobTitle": ["Conductor", "Composer", "Cellist"], "email": "mailto:info@sanchoalmendral.com", "sameAs": ["https://www.instagram.com/sanchoalmendral/", "https://www.facebook.com/sancho.almendral/"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;800;900&family=Nunito:ital,wght@0,300;0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;800;900&family=Nunito:ital,wght@0,400;0,600;1,400&display=swap">
 <link rel="stylesheet" href="../css/biografia.css">
 <link rel="stylesheet" href="../css/menu.css">
 <!-- si se llega desde el menú del móvil, la página nace con el menú abierto (ver js/comun.js) -->
@@ -35,7 +35,7 @@
 </head>
 <body>
 
-<div class="photo" aria-hidden="true"><img src="../img/sancho-retrato-batuta.jpg" alt=""></div>
+<div class="photo" aria-hidden="true"><img src="../img/sancho-retrato-batuta.jpg" alt="" fetchpriority="high"></div>
 
 <header id="hdr">
   <a class="logo" href="index.html">SANCHO ALMENDRAL</a>
@@ -92,7 +92,7 @@
   </section>
 
   <section class="sec" id="violonchelo">
-    <div class="reveal" aria-hidden="true"><img src="../img/sancho-mirando-batuta.jpg" alt=""></div>
+    <div class="reveal" aria-hidden="true"><img src="../img/sancho-mirando-batuta.jpg" alt="" decoding="async"></div>
     <div>
       <span class="label rv">Cello</span>
       <h2><span class="mask"><span style="--d:.05s">A voice from inside the orchestra</span></span></h2>

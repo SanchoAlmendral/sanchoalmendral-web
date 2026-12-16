@@ -85,13 +85,13 @@ const TXT_MENU = { es: ["Abrir menú", "Cerrar menú"], en: ["Open menu", "Close
 
   if (desdeMenu && html.classList.contains("mfrom")) {
     poner(true);
-    /* se espera a que la foto principal y la tipografía estén listas debajo (máximo 0,6 s) */
+    /* se espera a que la foto principal y la tipografía estén listas debajo (máximo 0,25 s) */
     const fotos = [...document.querySelectorAll("img")]
-      .slice(0, 2)
+      .slice(0, 1)
       .filter((i) => !i.complete)
       .map((i) => new Promise((ok) => { i.addEventListener("load", ok, { once: true }); i.addEventListener("error", ok, { once: true }); }));
     const listo = Promise.all([document.fonts ? document.fonts.ready : 0, ...fotos]);
-    Promise.race([listo, new Promise((ok) => setTimeout(ok, 600))]).then(() =>
+    Promise.race([listo, new Promise((ok) => setTimeout(ok, 250))]).then(() =>
       requestAnimationFrame(() => {
         html.classList.remove("mfrom");
         requestAnimationFrame(() => requestAnimationFrame(() => poner(false)));
