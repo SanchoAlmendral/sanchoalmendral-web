@@ -1,0 +1,47 @@
+/* =========================================================================
+   Tipografías, servidas desde la propia web (antes venían de Google Fonts):
+   cargan antes, sin pasar por otro servidor. Solo los grosores que se usan.
+   Mulish y Nunito tienen licencia SIL Open Font License (fonts/OFL-*.txt).
+   ========================================================================= */
+@font-face {
+  font-family: "Mulish";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/mulish-latin-600-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Mulish";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("../fonts/mulish-latin-800-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Mulish";
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url("../fonts/mulish-latin-900-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Nunito";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/nunito-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Nunito";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/nunito-latin-600-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Nunito";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/nunito-latin-400-italic.woff2") format("woff2");
+}

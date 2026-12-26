@@ -23,13 +23,15 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Sancho Almendral con la batuta">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;800;900&family=Nunito:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="preload" href="fonts/mulish-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/nunito-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fuentes.css">
 <link rel="stylesheet" href="css/galeria.css">
 <link rel="stylesheet" href="css/menu.css">
 <!-- si se llega desde el menú del móvil, la página nace con el menú abierto (ver js/comun.js) -->
 <script>try{if(sessionStorage.getItem("mnav")==="1")document.documentElement.classList.add("mfrom")}catch(e){}</script>
+<!-- en Chrome y Edge, la página a la que vas se descarga al acercar el dedo o el ratón al enlace: se abre al instante -->
+<script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
 </head>
 <body>
 
@@ -66,9 +68,9 @@
 
   <section class="gal">
     <ul class="grid">
-      <li class="ph rv" style="--d:0.00s"><button type="button" data-i="0" data-credit="J&R" aria-label="Ampliar foto 1: Sancho Almendral dirigiendo, con la batuta cruzando el rostro, en blanco y negro"><img src="img/galeria-dirigiendo-bn.jpg" alt="Sancho Almendral dirigiendo, con la batuta cruzando el rostro, en blanco y negro" loading="lazy"></button></li>
-      <li class="ph rv" style="--d:0.08s"><button type="button" data-i="1" data-credit="J&R" aria-label="Ampliar foto 2: Sancho Almendral de perfil, con frac y la batuta en la mano"><img src="img/galeria-perfil-batuta.jpg" alt="Sancho Almendral de perfil, con frac y la batuta en la mano" loading="lazy"></button></li>
-      <li class="ph rv" style="--d:0.16s"><button type="button" data-i="2" data-credit="J&R" aria-label="Ampliar foto 3: Retrato en blanco y negro con la batuta vertical ante el rostro y las manos unidas"><img src="img/galeria-batuta-rostro-bn.jpg" alt="Retrato en blanco y negro con la batuta vertical ante el rostro y las manos unidas" loading="lazy"></button></li>
+      <li class="ph rv" style="--d:0.00s"><button type="button" data-i="0" data-credit="J&R" aria-label="Ampliar foto 1: Sancho Almendral dirigiendo, con la batuta cruzando el rostro, en blanco y negro"><img src="img/galeria-dirigiendo-bn.jpg" alt="Sancho Almendral dirigiendo, con la batuta cruzando el rostro, en blanco y negro"></button></li>
+      <li class="ph rv" style="--d:0.08s"><button type="button" data-i="1" data-credit="J&R" aria-label="Ampliar foto 2: Sancho Almendral de perfil, con frac y la batuta en la mano"><img src="img/galeria-perfil-batuta.jpg" alt="Sancho Almendral de perfil, con frac y la batuta en la mano"></button></li>
+      <li class="ph rv" style="--d:0.16s"><button type="button" data-i="2" data-credit="J&R" aria-label="Ampliar foto 3: Retrato en blanco y negro con la batuta vertical ante el rostro y las manos unidas"><img src="img/galeria-batuta-rostro-bn.jpg" alt="Retrato en blanco y negro con la batuta vertical ante el rostro y las manos unidas"></button></li>
       <li class="ph rv" style="--d:0.00s"><button type="button" data-i="3" data-credit="J&R" aria-label="Ampliar foto 4: Sancho Almendral con frac, sosteniendo la batuta con las dos manos"><img src="img/galeria-frac-batuta.jpg" alt="Sancho Almendral con frac, sosteniendo la batuta con las dos manos" loading="lazy"></button></li>
       <li class="ph rv" style="--d:0.08s"><button type="button" data-i="4" data-credit="J&R" aria-label="Ampliar foto 5: Retrato en blanco y negro con las manos unidas ante el rostro"><img src="img/galeria-manos-bn.jpg" alt="Retrato en blanco y negro con las manos unidas ante el rostro" loading="lazy"></button></li>
       <li class="ph rv concert" style="--d:0.16s"><button type="button" data-i="5" data-credit="Roberto Alcain" aria-label="Ampliar foto 6: Sancho Almendral dirigiendo en concierto"><img src="img/galeria-concierto-alcain.jpg" alt="Sancho Almendral dirigiendo en concierto" loading="lazy"></button></li>

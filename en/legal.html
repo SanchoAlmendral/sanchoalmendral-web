@@ -24,14 +24,16 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Sancho Almendral with the baton">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;800;900&family=Nunito:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="preload" href="../fonts/mulish-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/nunito-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/fuentes.css">
 <link rel="stylesheet" href="../css/prensa.css">
 <link rel="stylesheet" href="../css/menu.css">
 <link rel="stylesheet" href="../css/legal.css">
 <!-- si se llega desde el menú del móvil, la página nace con el menú abierto (ver js/comun.js) -->
 <script>try{if(sessionStorage.getItem("mnav")==="1")document.documentElement.classList.add("mfrom")}catch(e){}</script>
+<!-- en Chrome y Edge, la página a la que vas se descarga al acercar el dedo o el ratón al enlace: se abre al instante -->
+<script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
 </head>
 <body>
 
@@ -96,7 +98,6 @@
         <li><strong>Web3Forms</strong>: delivers the messages from the form to my email.</li>
         <li><strong>Hostinger</strong>: hosts the info@sanchoalmendral.com mailbox, where I receive and answer messages.</li>
         <li><strong>GitHub Pages</strong>: hosts the website.</li>
-        <li><strong>Google Fonts</strong>: serves the website’s fonts.</li>
       </ul>
       <p>Some of these providers may process data outside the European Union, with the safeguards set out in their own terms.</p>
       <h3>Cookies</h3>

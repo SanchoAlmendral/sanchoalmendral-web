@@ -23,13 +23,15 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Sancho Almendral with the baton">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;800;900&family=Nunito:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="preload" href="../fonts/mulish-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/nunito-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/fuentes.css">
 <link rel="stylesheet" href="../css/galeria.css">
 <link rel="stylesheet" href="../css/menu.css">
 <!-- si se llega desde el menú del móvil, la página nace con el menú abierto (ver js/comun.js) -->
 <script>try{if(sessionStorage.getItem("mnav")==="1")document.documentElement.classList.add("mfrom")}catch(e){}</script>
+<!-- en Chrome y Edge, la página a la que vas se descarga al acercar el dedo o el ratón al enlace: se abre al instante -->
+<script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
 </head>
 <body>
 
@@ -66,9 +68,9 @@
 
   <section class="gal">
     <ul class="grid">
-      <li class="ph rv" style="--d:0.00s"><button type="button" data-i="0" data-credit="J&R" aria-label="Enlarge photo 1: Sancho Almendral conducting, the baton crossing his face, in black and white"><img src="../img/galeria-dirigiendo-bn.jpg" alt="Sancho Almendral conducting, the baton crossing his face, in black and white" loading="lazy"></button></li>
-      <li class="ph rv" style="--d:0.08s"><button type="button" data-i="1" data-credit="J&R" aria-label="Enlarge photo 2: Sancho Almendral in profile, in tails with the baton in his hand"><img src="../img/galeria-perfil-batuta.jpg" alt="Sancho Almendral in profile, in tails with the baton in his hand" loading="lazy"></button></li>
-      <li class="ph rv" style="--d:0.16s"><button type="button" data-i="2" data-credit="J&R" aria-label="Enlarge photo 3: Black-and-white portrait with the baton held upright before his face and his hands together"><img src="../img/galeria-batuta-rostro-bn.jpg" alt="Black-and-white portrait with the baton held upright before his face and his hands together" loading="lazy"></button></li>
+      <li class="ph rv" style="--d:0.00s"><button type="button" data-i="0" data-credit="J&R" aria-label="Enlarge photo 1: Sancho Almendral conducting, the baton crossing his face, in black and white"><img src="../img/galeria-dirigiendo-bn.jpg" alt="Sancho Almendral conducting, the baton crossing his face, in black and white"></button></li>
+      <li class="ph rv" style="--d:0.08s"><button type="button" data-i="1" data-credit="J&R" aria-label="Enlarge photo 2: Sancho Almendral in profile, in tails with the baton in his hand"><img src="../img/galeria-perfil-batuta.jpg" alt="Sancho Almendral in profile, in tails with the baton in his hand"></button></li>
+      <li class="ph rv" style="--d:0.16s"><button type="button" data-i="2" data-credit="J&R" aria-label="Enlarge photo 3: Black-and-white portrait with the baton held upright before his face and his hands together"><img src="../img/galeria-batuta-rostro-bn.jpg" alt="Black-and-white portrait with the baton held upright before his face and his hands together"></button></li>
       <li class="ph rv" style="--d:0.00s"><button type="button" data-i="3" data-credit="J&R" aria-label="Enlarge photo 4: Sancho Almendral in tails, holding the baton in both hands"><img src="../img/galeria-frac-batuta.jpg" alt="Sancho Almendral in tails, holding the baton in both hands" loading="lazy"></button></li>
       <li class="ph rv" style="--d:0.08s"><button type="button" data-i="4" data-credit="J&R" aria-label="Enlarge photo 5: Black-and-white portrait with his hands together before his face"><img src="../img/galeria-manos-bn.jpg" alt="Black-and-white portrait with his hands together before his face" loading="lazy"></button></li>
       <li class="ph rv concert" style="--d:0.16s"><button type="button" data-i="5" data-credit="Roberto Alcain" aria-label="Enlarge photo 6: Sancho Almendral conducting in concert"><img src="../img/galeria-concierto-alcain.jpg" alt="Sancho Almendral conducting in concert" loading="lazy"></button></li>
